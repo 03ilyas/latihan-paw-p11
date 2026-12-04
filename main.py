@@ -84,3 +84,14 @@ def ubah_matkul(kode: str, data: MatkulIn):
         status_code=status.HTTP_404_NOT_FOUND,
         detail=f"Mata kuliah dengan kode '{kode}' tidak ditemukan"
     )
+
+@app.delete("/matkul/{kode}", status_code=status.HTTP_204_NO_CONTENT)
+def hapus_matkul(kode: str):
+    for idx, m in enumerate(db_matkul):
+        if m["kode"].lower() == kode.lower():
+            db_matkul.pop(idx)
+            return
+    raise HTTPException(
+        status_code=status.HTTP_404_NOT_FOUND,
+        detail=f"Mata kuliah dengan kode '{kode}' tidak ditemukan"
+    )
